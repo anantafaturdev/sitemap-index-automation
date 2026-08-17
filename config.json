@@ -1,0 +1,8 @@
+{
+  "_comment": "Rename this file to config.json and fill in your credentials.",
+  "service_account_key_path": "psychic-droplet-318423-7b5768615494.json",
+  "site_url": "sc-domain:anantafatur.dev",
+  "sitemap_url": "https://anantafatur.dev/sitemap-posts.xml",
+  "output_dir": "reports",
+  "request_delay_seconds": 1.0
+}
