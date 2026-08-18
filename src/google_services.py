@@ -133,7 +133,9 @@ class GoogleIndexingClient:
         total = len(urls)
         for i, url in enumerate(urls, 1):
             logger.info("[%d/%d] Inspecting %s", i, total, url)
-            results.append(self.check_index_status(url))
+            status = self.check_index_status(url)
+            results.append(status)
+            logger.info("       ↳ %s", status.coverage_state)
             if i < total:
                 time.sleep(delay)
         return results
@@ -144,7 +146,12 @@ class GoogleIndexingClient:
         total = len(urls)
         for i, url in enumerate(urls, 1):
             logger.info("[%d/%d] Submitting %s", i, total, url)
-            results.append(self.submit_for_indexing(url))
+            result = self.submit_for_indexing(url)
+            results.append(result)
+            logger.info(
+                "       ↳ %s",
+                "✅ Submitted" if result.success else f"❌ {result.message}",
+            )
             if i < total:
                 time.sleep(delay)
         return results
